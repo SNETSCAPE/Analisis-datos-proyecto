@@ -1,0 +1,33 @@
+La finalidad del proyecto es experimentar con las bibliotecas aparte de intentar generarse una posible "inferencia" respecto a los valores, ya que no se usa en el power bi, la Tabla utm, ni uf.
+
+Se usa como base de datos, el Mysql, importante en tomar en consideración ya que se presentar diferentes sintaxis.
+En este caso se extraen Api especificas, y el formato esta realizadas solamente para ellas, ya por la forma en como se presentan los datos, razon por la cual existe en Proyecto_Etl un conversión exclusiva de la segunda enlace en consulta, esto ya que el diccionario json se presenta en distintas formas, por eso se usa una del gobierno y otro del valor del euro, dolar, uf y utm.
+
+La carpeta configuración sirve para conectar los datos del entorno virtual, del archivo .env, en este caso el block con nombre example hay que convertirlo a archivo .env:
+	- Contrae en su interior configuracion.py en que se extrae los valores del entorno virtual.
+	- Es de suma importancia conectarlo a una base de datos.
+
+
+La carpeta src es el codigo fuente, la logica del programa que usa el main.py para ejecutarlo todo en conjunto, en su interior esta:
+	- Proyecto_Api.py, en el cual se usa requests para extraer los valores json de la pagina y se deja preparada las funciones para la consulta api.
+	- Proyecto_BD.py, en el cual se usa mysql.connector y sqlalchemy, y se extrae los valores que estan contenidos en Configuracion.py, para conectar la base de datos, y realizar las operaciones de DDL y DML.
+	- Proyecto_Dashboard, en el cual se usa pandas y matplotlib para convertir un diccionario en DataFrame y convertirlo a excel o csv, generar un grafico respecto a dos listas, aparte de leer sentencias sql, y convertir una columna en fecha cuando sea necesario.
+	- Proyecto_Etl.py, en el cual se usa solo parser de dateutil para fechas, siendo la finalidad de este archivo de preparar el formato y sentencia para el archivo Proyecto_BD, para el DDL y DML, y para el archvio Proyecto_Dashboard, ante el tipo de datos, mediante el recibo de la respuesta de la api.
+
+
+El block example.env.txt sirve para posterior poner los valores respecto a la base de datos, y convertirlo en .env, sirva de conexion con los archivos .py de la carpeta, importante de borrar el nombre example.env, y colocar solo en el formato .env (Ante vista -> Y marcar la casilla en el cuadro derecho superior -> Extensiones de nombres de archivos).
+
+El archivo main.py sirve para ejecutar todos lo demas archivos python, en este caso, se usa una api de datos.gob.cl y otra de mindicador.cl para la extracción de datos en formato json.
+
+EL block requirements.txt sirve para guardar las dependencias de python usadas en el proyecto.
+
+La carpeta excel se guardan los archivos .xlsx:
+	-La carpeta auto se guardan los que son creados por la consola python.
+	-La carpeta manual los que fueron posteriormente modificados, se experimenta con el DAX, y tablas dinamicas.
+	-La carpeta respaldo, por si existe un posible error en el codigo.
+
+La carpeta power bi se guarda el archivo .pbix:
+	-Se realiza un grafico de posible interpretación y experimentación con el DAX, medidas y transformación de datos.
+	-En datos se crea un csv de la base de datos para tener de respaldo por si la accion realizada de desconecxion de la abse de datos, no haya producido errores
+
+El block leer.txt es para explicar brevemente la finalidad de cada archivo contraido en la carpeta Proyecto.
